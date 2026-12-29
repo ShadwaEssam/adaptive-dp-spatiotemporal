@@ -1,4 +1,4 @@
-"""Write the exact subsets used in the paper to data/derived/ so reviewers can inspect them.
+"""Write the exact subsets used in the paper to data/derived/ so readers can inspect them.
 
 Outputs (gzip CSV with header):
   gowalla_sf.csv.gz    San Francisco bounding-box subset (perturbation experiments)
