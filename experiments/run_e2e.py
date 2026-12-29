@@ -1,7 +1,7 @@
-"""End-to-end DP-grid variant vs fixed budget at matched total budget (paper Sections 3.7, 4.6).
+"""Grid-based variant (DP density input) vs fixed budget at matched total budget (paper Sections 3.7, 4.6).
 
-Total budget = 2*eps_g + mean(eps_i): the grid release has L1 sensitivity 2, so its noise scale is
-2/eps_g and its privacy cost is counted as 2*eps_g in the comparison (see Theorem S2).
+Total budget = eps_g + mean(eps_i): the grid release has L1 sensitivity 2, so its noise scale is
+2/eps_g and its privacy cost is eps_g (see Theorem S2).
 """
 from common import base_parser
 import numpy as np
@@ -18,8 +18,8 @@ for lat, lon in C.TASK_LOCATIONS:
     nd, wk, _ = compute_signals_e2e(df, lat, lon, rng=np.random.default_rng(0))
     eps_i = eps_i_from_combined(C.LAMBDA * nd + (1 - C.LAMBDA) * wk)
     e2e = run_seeds(lats, lons, eps_i, return_per_seed=True)
-    b_mean = 2 * C.E2E_EPS_G + eps_i.mean()
-    b_ceiling = 2 * C.E2E_EPS_G + C.EPS_MAX
+    b_mean = C.E2E_EPS_G + eps_i.mean()
+    b_ceiling = C.E2E_EPS_G + C.EPS_MAX
     fm = run_seeds(lats, lons, np.full(len(df), b_mean), return_per_seed=True)
     fc = run_seeds(lats, lons, np.full(len(df), b_ceiling), return_per_seed=True)
     print(f"({lat},{lon}) total_mean_budget={b_mean:.4f} ceiling={b_ceiling:.2f}")
