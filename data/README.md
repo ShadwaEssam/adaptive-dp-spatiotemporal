@@ -30,6 +30,6 @@ or download it manually from the SNAP page above and pass its path with `--data`
 
 `python scripts/export_subsets.py` writes the exact subsets to `data/derived/` (San Francisco subset, POI subset,
 and the POI subset with its train/test split). They are derived from the public SNAP file and are provided only
-so reviewers can inspect the data used; the original dataset's terms apply to them.
+so readers can inspect the data used; the original dataset's terms apply to them.
 
 No other dataset is used.
