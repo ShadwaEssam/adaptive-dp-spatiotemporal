@@ -1,26 +1,24 @@
 # Adaptive Differential Privacy for Spatiotemporal Data: Reference Implementation
 
-Reference implementation accompanying the manuscript *"When Does Adaptive Differential Privacy Help? A Variance-Based Analysis of Distance-
-and Density-Aware Perturbation for Spatiotemporal Data Under Mean Displacement Error"*
-(manuscript under peer review).
+Reference implementation accompanying the paper:
 
-> **Notice: shared for peer review only.**
-> This repository is provided to the editors and reviewers of the manuscript above for the purpose of
-> peer review. Please do not copy, redistribute or reuse the code while the paper is under review.
-> **The code will be made publicly available, with an open-source licence, after the paper is accepted.**
-> No licence is granted until then; all rights are reserved by the authors.
+> AbuElHassan, S.; Abdelkader, T.; Badr, N.L.; Abo-Alian, A. *When Does Adaptive Differential Privacy Help?
+> A Variance-Based Analysis of Distance- and Density-Aware Perturbation for Spatiotemporal Data Under Mean
+> Displacement Error*. Big Data and Cognitive Computing, accepted for publication.
+
+If you use this code, please cite the paper.
 
 ## What is here
 
 | Path | Contents | Paper |
 |---|---|---|
 | `adaptive_dp/config.py` | every constant (budget range, sensitivity, DBSCAN settings, seeds 42-71) | Table 3 |
-| `adaptive_dp/signals.py` | distance signal, DBSCAN density signal (heuristic mechanism), DP-grid density (end-to-end variant) | Sections 3.2-3.7 |
+| `adaptive_dp/signals.py` | distance signal, DBSCAN density signal (heuristic mechanism), DP-grid density (grid-based variant) | Sections 3.2-3.7 |
 | `adaptive_dp/mechanism.py` | budget formula, exact mean-budget matching, per-coordinate Laplace perturbation | Sections 3.5, 3.8 |
 | `adaptive_dp/poi.py` | time-aware Top-N POI recommender on noisy per-user counters | Section 4.8 |
 | `experiments/run_sweeps.py` | DBSCAN-eps and sigmoid-slope sensitivity | Section 4.2 |
 | `experiments/run_heuristic.py` | ablation, multi-location comparison, baselines, tail statistics | Sections 4.3-4.5 |
-| `experiments/run_e2e.py` | end-to-end DP-grid variant vs fixed budget at matched total budget | Sections 3.7, 4.6 |
+| `experiments/run_e2e.py` | grid-based variant with a differentially private density input vs fixed budget at matched total budget | Sections 3.7, 4.6 |
 | `experiments/run_poi.py` | POI recommendation, clean / adaptive / fixed, 30 seeds | Section 4.8 |
 | `experiments/run_chunk_sensitivity.py` | Chunk-size sensitivity of the density signal and final error | Section 3.4 |
 | `tests/` | smoke tests on synthetic data (including the Jensen inequality check) | Section 3.8 |
@@ -53,6 +51,10 @@ PYTHONPATH=. python experiments/run_chunk_sensitivity.py --data path/to/loc-gowa
   published methods.
 * DBSCAN `eps` is in degrees of latitude/longitude (as passed to scikit-learn); the density signal is
   computed in chunks of 10,000 records (20,000 for the POI experiment, as reported).
-* Total-budget accounting for the end-to-end variant is `2*eps_g + mean(eps_i)`, because the grid-count
-  vector has L1 sensitivity 2 under relocation adjacency.
+* Total-budget accounting for the grid-based variant is `eps_g + mean(eps_i)`. The grid-count vector has L1
+  sensitivity 2 under relocation adjacency, so its Laplace noise has scale `2 / eps_g` and the release costs `eps_g`.
 * Randomness: noise seeds are 42-71. DBSCAN and the grid release (seed 0) are otherwise deterministic.
+
+## License
+
+Released under the [MIT License](LICENSE). The Gowalla data are not covered by it and keep their original terms.
